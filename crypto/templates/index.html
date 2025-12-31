@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Video Stream Server</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <h1><i class="fas fa-video"></i> Live Camera Stream</h1>
+        <p class="subtitle">Private Network Video Streaming Server</p>
+      </header>
+
+      <main class="main-content">
+        <div class="video-container">
+          <div class="video-wrapper">
+            <img
+              id="video-feed"
+              src="{{ url_for('video_feed') }}"
+              alt="Live Video Feed"
+            />
+            <div class="video-overlay">
+              <div class="status-indicator" id="status-indicator">
+                <span class="status-dot"></span>
+                <span class="status-text">Connecting...</span>
+              </div>
+              <div class="fps-display" id="fps-display">FPS: --</div>
+            </div>
+          </div>
+
+          <div class="video-controls">
+            <button id="start-btn" class="btn btn-success">
+              <i class="fas fa-play"></i> Start Camera
+            </button>
+            <button id="stop-btn" class="btn btn-danger">
+              <i class="fas fa-stop"></i> Stop Camera
+            </button>
+            <button id="refresh-btn" class="btn btn-info">
+              <i class="fas fa-sync-alt"></i> Refresh Stream
+            </button>
+            <button id="fullscreen-btn" class="btn btn-secondary">
+              <i class="fas fa-expand"></i> Fullscreen
+            </button>
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="info-card">
+            <h3><i class="fas fa-info-circle"></i> Server Information</h3>
+            <div class="info-grid">
+              <div class="info-item">
+                <span class="info-label">Status:</span>
+                <span id="server-status" class="info-value">Checking...</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Resolution:</span>
+                <span id="resolution" class="info-value">640x480</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Max FPS:</span>
+                <span id="max-fps" class="info-value">30</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Last Update:</span>
+                <span id="last-update" class="info-value">--:--:--</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <h3><i class="fas fa-tachometer-alt"></i> Performance</h3>
+            <div class="performance-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Current FPS:</span>
+                    <span id="current-fps" class="stat-value">--</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Average FPS:</span>
+                    <span id="average-fps" class="stat-value">--</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Stream Quality:</span>
+                    <span id="stream-quality" class="stat-value">--</span>
+                </div>
+            </div>
+          </div>
+
+          <div class="instructions">
+            <h3><i class="fas fa-book"></i> Instructions</h3>
+            <ul>
+              <li>Click "Start Camera" to begin streaming</li>
+              <li>Use "Fullscreen" for better viewing</li>
+              <li>Refresh if stream freezes</li>
+              <li>
+                Share this URL for network access:
+                <code id="network-url">Loading...</code>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <p>Flask Video Streaming Server | Private Network Access Only</p>
+        <p class="connection-info" id="connection-info">
+          <i class="fas fa-wifi"></i> Connected to:
+          <span id="current-ip">Loading...</span>
+        </p>
+      </footer>
+    </div>
+
+    <!-- Load all modular JavaScript files in correct order -->
+    <!-- Network and status management first -->
+    <script src="{{ url_for('static', filename='js/networkManager.js') }}"></script>
+    
+    <!-- Camera controls second -->
+    <script src="{{ url_for('static', filename='js/cameraControls.js') }}"></script>
+    
+    <!-- Status indicators third -->
+    <script src="{{ url_for('static', filename='js/statusManager.js') }}"></script>
+    
+    <!-- Performance monitoring fourth -->
+    <script src="{{ url_for('static', filename='js/performance.js') }}"></script>
+    
+    <!-- UI controls fifth -->
+    <script src="{{ url_for('static', filename='js/uiControls.js') }}"></script>
+    
+    <!-- Main entry point last (coordinates everything) -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  </body>
+</html>
